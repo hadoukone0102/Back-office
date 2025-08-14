@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "@/app/(protected)/index.css"
-import "@/app/(protected)/App.css"
+import "@/app/(protected)/globals.css"
 
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Provider } from "@radix-ui/react-toast";

@@ -1,5 +1,5 @@
 import "@/app/(protected)/index.css"
-import "@/app/(protected)/App.css"
+import "@/app/(protected)/globals.css"
 
 export default function Layout({
         children,

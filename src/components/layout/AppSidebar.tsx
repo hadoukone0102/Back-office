@@ -1,5 +1,7 @@
+"use client"
+
 import { Home, Building, Truck, Users, Settings, LogOut } from 'lucide-react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import {
   Sidebar,
   SidebarContent,
@@ -14,9 +16,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { useAuth } from '@/hooks/useAuth';
-import { supabase } from '@/integrations/supabase/client';
-import { toast } from '@/hooks/use-toast';
+//import { toast } from '@/hooks/use-toast';
 
 const menuItems = [
   { title: 'Dashboard', url: '/', icon: Home },
@@ -28,8 +28,6 @@ const menuItems = [
 
 export function AppSidebar() {
   const { open, setOpen } = useSidebar();
-  const location = useLocation();
-  const { user } = useAuth();
   const currentPath = location.pathname;
 
   const isActive = (path: string) => currentPath === path;
@@ -49,27 +47,25 @@ export function AppSidebar() {
     });
   };
 
-  const handleSignOut = async () => {
-    try {
-      cleanupAuthState();
-      try {
-        await supabase.auth.signOut({ scope: 'global' });
-      } catch (err) {
-        // Ignore errors
-      }
-      toast({
-        title: 'Déconnexion réussie',
-        description: 'Vous avez été déconnecté avec succès.',
-      });
-      window.location.href = '/auth';
-    } catch (error) {
-      toast({
-        title: 'Erreur de déconnexion',
-        description: 'Une erreur est survenue lors de la déconnexion.',
-        variant: 'destructive',
-      });
-    }
-  };
+  //   const handleSignOut = async () => {
+  //     try {
+  //       cleanupAuthState();
+  //       try {
+        
+  //       // toast({
+  //       //   title: 'Déconnexion réussie',
+  //       //   description: 'Vous avez été déconnecté avec succès.',
+  //       // });
+  //       //window.location.href = '/auth';
+  //     } catch (error) {
+  //       // toast({
+  //       //   title: 'Erreur de déconnexion',
+  //       //   description: 'Une erreur est survenue lors de la déconnexion.',
+  //       //   variant: 'destructive',
+  //       // });
+  //     }
+  //   }
+  // }
 
   return (
     <Sidebar className="w-60" collapsible="offcanvas">
@@ -91,12 +87,12 @@ export function AppSidebar() {
             <SidebarMenu>
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
+                  {/* <SidebarMenuButton asChild>
                     <NavLink to={item.url} end className={getNavCls}>
                       <item.icon className="h-4 w-4" />
                       <span>{item.title}</span>
                     </NavLink>
-                  </SidebarMenuButton>
+                  </SidebarMenuButton> */}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
@@ -105,22 +101,21 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="p-4">
-        {user && (
-          <div className="space-y-2">
+        
+        <div className="space-y-2">
             <div className="text-sm text-sidebar-foreground">
-              <p className="font-medium">{user.email}</p>
+              <p className="font-medium">konehadou0201@gmail.com</p>
             </div>
             <Button
               variant="outline"
               size="sm"
-              onClick={handleSignOut}
+              //onClick={handleSignOut}
               className="w-full"
             >
               <LogOut className="h-4 w-4 mr-2" />
               Déconnexion
             </Button>
-          </div>
-        )}
+        </div>
       </SidebarFooter>
     </Sidebar>
   );

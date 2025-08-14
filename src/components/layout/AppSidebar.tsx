@@ -1,7 +1,11 @@
 "use client"
 
-import { Home, Building, Truck, Users, Settings, LogOut } from 'lucide-react';
+import { Home, Building, Truck, Users, Settings, LogOut, icons } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import { useState } from 'react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
+
+
 import {
   Sidebar,
   SidebarContent,
@@ -20,7 +24,15 @@ import { Button } from '@/components/ui/button';
 
 const menuItems = [
   { title: 'Dashboard', url: '/', icon: Home },
-  { title: 'Immobilier', url: '/real-estate', icon: Building },
+  { 
+    title: 'Immobilier',
+   // url: '/real-estate',
+    icon: Building,
+    children: [
+      { title: "Type de propriété", url: "/real-estate/type", icon: Building },
+      { title: "Autre sous-menu", url: "/real-estate/autre", icon: Building }
+    ]
+  },
   { title: 'Transport', url: '/transport', icon: Truck },
   { title: 'Utilisateurs', url: '/users', icon: Users },
   { title: 'Paramètres', url: '/settings', icon: Settings },
@@ -66,16 +78,43 @@ export function AppSidebar() {
           <SidebarGroup>
             <SidebarGroupContent>
               <SidebarMenu>
-                {menuItems.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
-                      <a href={item.url}>
-                        <item.icon />
-                        <span>{item.title}</span>
-                      </a>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
+                {menuItems.map((item) => {
+                  // eslint-disable-next-line react-hooks/rules-of-hooks
+                  const [openSub, setOpenSub] = useState(false);
+
+                  return (
+                    <SidebarMenuItem key={item.title}>
+                      {item.children ? (
+                        <>
+                          <SidebarMenuButton onClick={() => setOpenSub(!openSub)}>
+                            <item.icon />
+                            <span>{item.title}</span>
+                            {openSub ? <ChevronDown className="ml-auto h-4 w-4" /> : <ChevronRight className="ml-auto h-4 w-4" />}
+                          </SidebarMenuButton>
+                          {openSub && (
+                            <div className="ml-6 mt-1 space-y-1">
+                              {item.children.map((child) => (
+                                <SidebarMenuButton asChild key={child.title} className="pl-6">
+                                  <a href={child.url}>
+                                    <child.icon />
+                                    <span>{child.title}</span>
+                                  </a>
+                                </SidebarMenuButton>
+                              ))}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <SidebarMenuButton asChild>
+                          <a href={item.url}>
+                            <item.icon />
+                            <span>{item.title}</span>
+                          </a>
+                        </SidebarMenuButton>
+                      )}
+                    </SidebarMenuItem>
+                  );
+                })}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>

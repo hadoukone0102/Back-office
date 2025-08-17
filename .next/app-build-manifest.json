@@ -11,10 +11,16 @@
       "static/chunks/main-app.js",
       "static/chunks/app/(protected)/page.js"
     ],
-    "/_not-found/page": [
+    "/(guest)/layout": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/_not-found/page.js"
+      "static/css/app/(guest)/layout.css",
+      "static/chunks/app/(guest)/layout.js"
+    ],
+    "/(guest)/auth/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(guest)/auth/page.js"
     ]
   }
 }

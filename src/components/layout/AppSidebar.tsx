@@ -11,7 +11,6 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -40,28 +39,6 @@ const menuItems = [
 
 export function AppSidebar() {
   const { open, setOpen } = useSidebar();
-
-  //   const handleSignOut = async () => {
-  //     try {
-  //       cleanupAuthState();
-  //       try {
-        
-  //       // toast({
-  //       //   title: 'Déconnexion réussie',
-  //       //   description: 'Vous avez été déconnecté avec succès.',
-  //       // });
-  //       //window.location.href = '/auth';
-  //     } catch (error) {
-  //       // toast({
-  //       //   title: 'Erreur de déconnexion',
-  //       //   description: 'Une erreur est survenue lors de la déconnexion.',
-  //       //   variant: 'destructive',
-  //       // });
-  //     }
-  //   }
-  // }
-
-
   return (
       <Sidebar>
       <SidebarHeader className="p-4 border">

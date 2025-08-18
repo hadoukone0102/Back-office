@@ -1,4 +1,4 @@
-// File: C:\Users\SMART\Documents\GroupTM\realm-hub-platform\src\app\(protected)\layout.tsx
+// File: C:\Users\SMART\Documents\expert\back-office\src\app\(protected)\layout.tsx
 import * as entry from '../../../../src/app/(protected)/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

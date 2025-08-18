@@ -5,7 +5,6 @@ import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 
-
 import {
   Sidebar,
   SidebarContent,

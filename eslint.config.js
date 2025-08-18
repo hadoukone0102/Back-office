@@ -8,7 +8,7 @@ export default tseslint.config(
   { ignores: ["dist"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
-    files: ["**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx,any}"],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -21,9 +21,10 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       "react-refresh/only-export-components": [
         "warn",
-        { allowConstantExport: true },
+        { allowConstantExport: true},
       ],
       "@typescript-eslint/no-unused-vars": "off",
+      "fixToUnknown": true
     },
   }
 );

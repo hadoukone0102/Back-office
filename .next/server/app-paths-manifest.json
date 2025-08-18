@@ -1,4 +1,3 @@
 {
-  "/(protected)/page": "app/(protected)/page.js",
-  "/(guest)/auth/page": "app/(guest)/auth/page.js"
+  "/(protected)/page": "app/(protected)/page.js"
 }
